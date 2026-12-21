@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제니 출판사 studio</title>
+<meta name="description" content="제니AI 스튜디오의 전자책과 동화를 한곳에 진열하고, 책장을 넘기듯 맛보기를 읽는 제니 출판사 studio입니다.">
+<style>
+:root{
+  --ivory:#fbf6ea; --ivory2:#f4ead6; --paper:#fffdf6;
+  --gold:#8a6524; --gold2:#c9a45c; --gold-soft:#e7d3a5;
+  --velvet:#4a2a69; --velvet2:#5d3a82; --lilac:#e9def6;
+  --ink:#342448; --ink2:#57436e; --line:#d9c48f;
+  --ok:#1f6b4a; --wait:#8a5a00; --free:#4a2a69;
+  --shadow:0 18px 45px rgba(74,42,105,.18);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 420px at 15% -5%, rgba(255,236,190,.95), rgba(255,236,190,0) 60%),
+    radial-gradient(800px 420px at 90% 0%, rgba(233,222,246,.9), rgba(233,222,246,0) 60%),
+    linear-gradient(160deg,#fdf9ef 0%,#f7efdc 45%,#efe4f2 100%);
+  min-height:100vh;
+}
+a{color:var(--velvet)}
+button{font:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--velvet); outline-offset:3px; border-radius:8px}
+.wrap{max-width:1320px; margin:0 auto; padding:0 18px 64px}
+
+/* ---------- header ---------- */
+header.hero{
+  text-align:center; padding:52px 18px 34px; position:relative;
+}
+.hero .kicker{
+  display:inline-block; letter-spacing:.35em; font-size:13px; font-weight:700;
+  color:var(--gold); border:1px solid var(--line); border-radius:999px;
+  padding:9px 18px 9px 22px; background:rgba(255,253,246,.8);
+}
+.hero h1{
+  margin:20px 0 10px; font-size:clamp(42px,8vw,76px); line-height:1.12;
+  font-family:"Noto Serif KR","Apple SD Gothic Neo",serif; font-weight:800; color:var(--ink);
+}
+.hero h1 .gold{color:var(--gold)}
+.hero p.lead{margin:0 auto; max-width:640px; font-size:clamp(16px,2.4vw,20px); color:var(--ink2); line-height:1.6}
+.ornament{display:flex; align-items:center; gap:14px; max-width:420px; margin:26px auto 0}
+.ornament::before,.ornament::after{content:""; flex:1; height:2px; background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.ornament span{color:var(--gold); font-size:20px}
+.stats{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:28px auto 0}
+.stat{
+  min-width:128px; padding:14px 20px; border-radius:16px; background:var(--paper);
+  border:1px solid var(--line); box-shadow:0 8px 24px rgba(169,130,63,.14);
+}
+.stat b{display:block; font-size:30px; color:var(--velvet)}
+.stat span{font-size:14px; font-weight:700; color:var(--ink2)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-width:44px; min-height:44px; padding:12px 24px; border-radius:999px;
+  font-weight:800; font-size:16px; text-decoration:none; border:2px solid var(--gold);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(74,42,105,.22)}
+.btn-velvet{background:linear-gradient(135deg,var(--velvet2),var(--velvet)); color:#fff8ea}
+.btn-gold{background:linear-gradient(135deg,#d9ba7c,#b8934a); color:#2e1f45}
+.btn-ghost{background:var(--paper); color:var(--velvet)}
+.btn[disabled]{opacity:.65; cursor:not-allowed; transform:none; box-shadow:none}
+.hero .btn{margin-top:26px}
+
+/* ---------- floors ---------- */
+section.floor{margin-top:54px}
+.floor-head{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:8px}
+.floor-badge{
+  background:linear-gradient(135deg,var(--velvet2),var(--velvet)); color:#fff3d6;
+  font-weight:800; border-radius:14px; padding:10px 16px; font-size:17px;
+  border:1px solid var(--gold2); box-shadow:var(--shadow);
+}
+.floor-head h2{margin:0; font-size:clamp(26px,4.4vw,38px); font-family:"Noto Serif KR",serif}
+.floor-head p{margin:4px 0 0; color:var(--ink2); font-size:16px; width:100%}
+.shelf{
+  height:14px; border-radius:8px; margin:22px 0 26px;
+  background:linear-gradient(180deg,#e9d6a8,#c9a45c 55%,#a9823f);
+  box-shadow:0 10px 20px rgba(169,130,63,.35);
+}
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr); gap:22px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(5,1fr); gap:24px}}
+
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 14px 18px; box-shadow:0 12px 30px rgba(74,42,105,.12);
+  display:flex; flex-direction:column; gap:10px;
+}
+.cover-btn{
+  padding:0; border:0; background:none; border-radius:12px; min-height:44px;
+  display:block; width:100%;
+}
+.cover-btn img{
+  width:100%; height:auto; display:block; border-radius:12px;
+  border:1px solid var(--gold-soft); box-shadow:0 10px 24px rgba(52,36,72,.22);
+  transition:transform .18s ease;
+}
+.cover-btn:hover img{transform:translateY(-4px) scale(1.015)}
+.card .no{font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--gold)}
+.card h3{margin:0; font-size:18px; line-height:1.45}
+.card .meta{margin:0; color:var(--ink2); font-size:14px; line-height:1.55}
+.card .row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; flex-wrap:wrap}
+.price{font-size:19px; font-weight:800; color:var(--velvet)}
+.badge{font-size:13px; font-weight:800; padding:6px 12px; border-radius:999px; border:1.5px solid}
+.badge.sale{color:var(--ok); border-color:var(--ok); background:#e8f5ee}
+.badge.wait{color:var(--wait); border-color:var(--wait); background:#fdf3dd}
+.badge.free{color:#fff8ea; border-color:var(--velvet); background:var(--velvet)}
+.badge.soon{color:var(--ink2); border-color:var(--ink2); background:var(--lilac)}
+.card .btn{width:100%; padding:11px 14px; font-size:15px}
+
+/* empty spines (준비 중) */
+.spine{
+  border-radius:var(--radius); min-height:280px; padding:20px 14px;
+  background:linear-gradient(160deg,var(--velvet2),var(--velvet));
+  border:1px solid var(--gold2); color:#f3e9d2; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  box-shadow:var(--shadow);
+}
+.spine .mark{font-size:34px; color:var(--gold-soft)}
+.spine h3{margin:0; font-size:18px; color:#fff8ea}
+.spine p{margin:0; font-size:14px; line-height:1.6; color:#e6d9f5}
+
+/* lectures */
+.lectures{display:grid; gap:14px}
+@media(min-width:900px){.lectures{grid-template-columns:1fr 1fr}}
+details.lecture{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+  padding:6px 20px; box-shadow:0 10px 26px rgba(74,42,105,.10);
+}
+details.lecture summary{
+  cursor:pointer; font-weight:800; font-size:18px; padding:16px 0; min-height:44px;
+  display:flex; align-items:center; gap:10px; list-style:none;
+}
+details.lecture summary::-webkit-details-marker{display:none}
+details.lecture summary::after{content:"＋"; margin-left:auto; color:var(--gold); font-size:22px}
+details.lecture[open] summary::after{content:"－"}
+details.lecture ul{margin:0 0 18px; padding-left:22px; color:var(--ink2); line-height:1.9; font-size:16px}
+
+footer{margin-top:64px; text-align:center; color:var(--ink2); font-size:14px; line-height:1.8}
+footer .brand{font-weight:800; color:var(--velvet); font-size:16px}
+
+/* ---------- sheet / modal ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(46,31,69,.55); backdrop-filter:blur(3px);
+  display:none; z-index:50;
+}
+.overlay.open{display:block}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; max-height:92vh; overflow:auto;
+  background:linear-gradient(180deg,var(--paper),#f8f0dd);
+  border-top:3px solid var(--gold2); border-radius:26px 26px 0 0;
+  padding:26px 22px 34px; box-shadow:var(--shadow);
+}
+@media(min-width:760px){
+  .sheet{
+    left:50%; right:auto; bottom:auto; top:50%; transform:translate(-50%,-50%);
+    width:min(760px,92vw); border-radius:26px; border:2px solid var(--gold2);
+  }
+}
+.sheet-grid{display:grid; gap:22px}
+@media(min-width:640px){.sheet-grid{grid-template-columns:240px 1fr}}
+.sheet img.cover{width:100%; max-width:280px; margin:0 auto; display:block; border-radius:14px; border:1px solid var(--gold-soft); box-shadow:0 14px 32px rgba(52,36,72,.25)}
+.sheet h2{margin:6px 0 10px; font-size:clamp(24px,4vw,34px); line-height:1.35; font-family:"Noto Serif KR",serif}
+.sheet .desc{color:var(--ink2); line-height:1.75; font-size:16px; margin:0 0 16px}
+.spec{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 18px}
+.spec div{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center}
+.spec dt{font-size:13px; font-weight:800; color:var(--gold); margin-bottom:4px}
+.spec dd{margin:0; font-weight:800; font-size:16px}
+.notice{
+  background:var(--lilac); border:1px solid #c9b6e8; color:var(--ink);
+  border-radius:14px; padding:13px 16px; font-size:14.5px; line-height:1.65; margin:0 0 20px;
+}
+.sheet .actions{display:flex; flex-wrap:wrap; gap:12px}
+.sheet .actions .btn{flex:1 1 180px}
+.close-x{
+  position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:50%;
+  border:2px solid var(--gold); background:var(--paper); color:var(--velvet);
+  font-size:20px; font-weight:800; line-height:1;
+}
+
+/* ---------- flipbook ---------- */
+.flip{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  padding:18px 14px 22px; overflow:auto;
+}
+.flip-top{width:min(560px,100%); display:flex; align-items:center; gap:12px; color:#fff8ea; margin-bottom:14px}
+.flip-top h2{margin:0; font-size:20px; flex:1; line-height:1.4}
+.flip-top .close-x{position:static; flex:none}
+.page-viewport{
+  width:min(520px,94vw); aspect-ratio:780/1103; overflow:hidden; position:relative;
+  border-radius:16px; border:3px solid var(--gold2); background:var(--paper);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.page-viewport img{
+  width:100%; display:block; transition:transform .45s ease;
+}
+.flip-controls{
+  width:min(560px,100%); display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-top:16px; flex-wrap:wrap;
+}
+.flip-controls .btn{flex:0 1 auto}
+.page-label{color:#fff8ea; font-weight:800; font-size:16px; text-align:center; flex:1 1 160px}
+.page-label small{display:block; font-weight:600; color:#e6d9f5; margin-top:2px}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">제니AI 스튜디오</span>
+  <h1>제니 출판사 <span class="gold">studio</span></h1>
+  <p class="lead">전자책과 동화를 한곳에 진열했습니다. 표지를 눌러 소개를 보고, 책장을 넘기듯 맛보기를 읽어 보세요.</p>
+  <div class="ornament" aria-hidden="true"><span>✦</span></div>
+  <div class="stats" id="stats" aria-label="책 현황"></div>
+  <a class="btn btn-velvet" href="https://jenny-ai-studio.vercel.app/" target="_blank" rel="noopener">제니AI 스튜디오로 돌아가기</a>
+</header>
+
+<main class="wrap">
+  <section class="floor" aria-labelledby="floor1-title">
+    <div class="floor-head">
+      <span class="floor-badge">1층</span>
+      <h2 id="floor1-title">크몽 전자책</h2>
+      <p>판매 중인 전자책과 심사 중인 새 책을 진열했습니다.</p>
+    </div>
+    <div class="shelf" aria-hidden="true"></div>
+    <div class="grid" id="grid-ebook"></div>
+  </section>
+
+  <section class="floor" aria-labelledby="floor2-title">
+    <div class="floor-head">
+      <span class="floor-badge">2층</span>
+      <h2 id="floor2-title">동화책</h2>
+      <p>무료 창작동화와 준비 중인 새 동화 자리입니다.</p>
+    </div>
+    <div class="shelf" aria-hidden="true"></div>
+    <div class="grid" id="grid-story"></div>
+  </section>
+
+  <section class="floor" aria-labelledby="floor3-title">
+    <div class="floor-head">
+      <span class="floor-badge">3층</span>
+      <h2 id="floor3-title">특강 교재</h2>
+      <p>예정 교재와 주제를 눌러 펼쳐 보세요.</p>
+    </div>
+    <div class="shelf" aria-hidden="true"></div>
+    <div class="lectures" id="lectures"></div>
+  </section>
+
+  <footer>
+    <p class="brand">제니 출판사 studio · 제니AI 스튜디오</p>
+    <p>맛보기는 공개용으로 새로 쓴 예시이며, 판매본 발췌가 아닙니다.<br>
+    유료 전자책은 각 판매 페이지에서 구매하실 수 있습니다.</p>
+  </footer>
+</main>
+
+<!-- 책 소개 시트/모달 -->
+<div class="overlay" id="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <button class="close-x" id="sheet-close" aria-label="책 소개 닫기">×</button>
+    <div class="sheet-grid">
+      <img class="cover" id="sheet-cover" alt="">
+      <div>
+        <span class="badge" id="sheet-badge"></span>
+        <h2 id="sheet-title"></h2>
+        <p class="desc" id="sheet-desc"></p>
+        <dl class="spec">
+          <div><dt>가격</dt><dd id="sheet-price"></dd></div>
+          <div><dt>분량</dt><dd id="sheet-volume"></dd></div>
+          <div><dt>상태</dt><dd id="sheet-status"></dd></div>
+        </dl>
+        <p class="notice">맛보기는 표지와 목차를 포함해 최대 8쪽까지만 공개합니다. 공개 허가된 원문이 없어 새로 쓴 예시를 넣었으며, <strong>판매본 발췌 아님</strong>을 표시합니다.</p>
+        <div class="actions">
+          <button class="btn btn-gold" id="sheet-preview">맛보기 읽기</button>
+          <span id="sheet-buy-wrap" style="display:contents"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 플립북 -->
+<div class="overlay" id="flip-overlay" role="dialog" aria-modal="true" aria-labelledby="flip-title">
+  <div class="flip">
+    <div class="flip-top">
+      <h2 id="flip-title"></h2>
+      <button class="close-x" id="flip-close" aria-label="맛보기 닫기">×</button>
+    </div>
+    <div class="page-viewport">
+      <img id="flip-strip" alt="">
+    </div>
+    <div class="flip-controls">
+      <button class="btn btn-ghost" id="flip-prev">← 이전</button>
+      <div class="page-label"><span id="flip-count"></span><small id="flip-page-title"></small></div>
+      <button class="btn btn-gold" id="flip-next">다음 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 책 정보 (여기만 고치면 진열이 바뀝니다) ================= */
+const BOOKS = [
+  { id:1, floor:1, no:"No. 01", title:"피클 활용 백과 100", price:"20,000원",
+    volume:"A4 · 217쪽", status:"승인 대기", url:"https://kmong.com/gig/965762",
+    cover:"assets/cover-1.jpg", strip:"assets/strip-1.jpg",
+    desc:"활용법을 한 권에 모은 백과입니다. 기본부터 응용, 실전까지 하루에 하나씩 따라 하며 내 것으로 만들 수 있게 구성했습니다." },
+  { id:2, floor:1, no:"No. 02", title:"왕초보도 한눈에 읽는 바이브 코딩 필수 용어 50", price:"15,000원",
+    volume:"필수 용어 50개", status:"판매중", url:"https://kmong.com/gig/915226",
+    cover:"assets/cover-2.jpg", strip:"assets/strip-2.jpg",
+    desc:"어려운 코딩 용어를 쉬운 말로 풀어 쓴 입문서입니다. AI와 대화하며 만들 때 꼭 알아야 할 필수 용어 50개를 한눈에 읽을 수 있습니다." },
+  { id:3, floor:1, no:"No. 03", title:"제니의 여행영어", price:"15,000원",
+    volume:"A5 · 102쪽", status:"판매중", url:"https://kmong.com/gig/896111",
+    cover:"assets/cover-3.jpg", strip:"assets/strip-3.jpg",
+    desc:"공항, 숙소, 식당, 길 찾기까지 여행에서 바로 쓰는 한마디를 모았습니다. 짧은 문장을 소리 내어 읽으며 준비하는 여행영어 책입니다." },
+  { id:4, floor:1, no:"No. 04", title:"GEO 마케팅 전자책", price:"13,000원",
+    volume:"GEO 마케팅 실전", status:"판매중", url:"https://kmong.com/gig/881872",
+    cover:"assets/cover-4.jpg", strip:"assets/strip-4.jpg",
+    desc:"AI 검색에서 발견되는 글쓰기, GEO 마케팅의 실전을 다룹니다. 질문에 답하는 글 구조부터 신뢰를 만드는 정보 정리까지 안내합니다." },
+  { id:5, floor:1, no:"No. 05", title:"피클 첫걸음 38가지", price:"10,000원",
+    volume:"첫걸음 38가지", status:"판매중", url:"https://kmong.com/gig/876313",
+    cover:"assets/cover-5.jpg", strip:"assets/strip-5.jpg",
+    desc:"처음 시작하는 사람을 위한 첫걸음 안내서입니다. 준비하기부터 기본 익히기, 따라 해 보기까지 서른여덟 가지로 나눠 설명합니다." },
+  { id:6, floor:2, no:"동화", title:"별빛 우체국", price:"무료",
+    volume:"창작동화", status:"무료 공개", url:"",
+    cover:"assets/cover-6.jpg", strip:"assets/strip-6.jpg",
+    desc:"밤하늘 가장 밝은 별 아래, 편지를 별빛에 실어 보내는 작은 우체국의 이야기입니다. 고마운 마음을 전하는 무료 창작동화입니다." }
+];
+
+/* ================= 맛보기 쪽 제목 (스트립 JPG와 같은 순서, 최대 8쪽) ================= */
+const PAGES = {
+  1:["표지","목차 맛보기","예시 · 첫걸음","예시 · 정리법","예시 · 응용하기","예시 · 실전 팁","예시 · 점검표","마무리"],
+  2:["표지","목차 맛보기","예시 · 프롬프트","예시 · 컴포넌트","예시 · 배포","예시 · 버그","예시 · 반응형","마무리"],
+  3:["표지","목차 맛보기","예시 · 인사","예시 · 숙소에서","예시 · 식당에서","예시 · 길 찾기","예시 · 도움 요청","마무리"],
+  4:["표지","목차 맛보기","예시 · GEO란","예시 · 질문 먼저","예시 · 한 문단 한 답","예시 · 신뢰 정보","예시 · 점검표","마무리"],
+  5:["표지","목차 맛보기","예시 · 준비하기","예시 · 기본 익히기","예시 · 따라 하기","예시 · 기록하기","예시 · 질문하기","마무리"],
+  6:["표지","이야기의 시작","첫 번째 편지","우체국장 루미","별빛 배달","답장이 오다","모두의 우체국","마무리"]
+};
+
+/* 2층 준비 중인 빈 책등 */
+const COMING_SPINES = [
+  { title:"새 동화 준비 중", text:"다음 이야기가\n이 자리에 꽂힐 예정입니다." },
+  { title:"새 동화 준비 중", text:"그림과 이야기가\n자라고 있어요." },
+  { title:"새 동화 준비 중", text:"완성되면 무료로\n공개합니다." }
+];
+
+/* 3층 특강 교재 */
+const LECTURES = [
+  { title:"AI 첫걸음 특강 교재 (예정)", topics:["AI에게 잘 묻는 법","이미지 만들기 실습","짧은 영상 만들기","전자책 기획의 기초"] },
+  { title:"바이브 코딩 특강 교재 (예정)", topics:["필수 용어 정리","웹페이지 만들어 보기","오류 읽고 고치기","배포와 공유"] },
+  { title:"GEO 마케팅 특강 교재 (예정)", topics:["AI 검색의 변화","질문형 글쓰기","신뢰 정보 정리","내 글 점검표"] },
+  { title:"동화·전자책 출간 특강 교재 (예정)", topics:["이야기 씨앗 찾기","표지와 목차 만들기","맛보기 공개 범위","판매 페이지 준비"] }
+];
+
+/* ================= 렌더링 ================= */
+const $ = (s) => document.querySelector(s);
+const badgeClass = (status) =>
+  status === "판매중" ? "sale" : status === "승인 대기" ? "wait" :
+  status === "무료 공개" ? "free" : "soon";
+
+function renderStats(){
+  const sale = BOOKS.filter(b => b.status === "판매중").length;
+  const wait = BOOKS.filter(b => b.status === "승인 대기").length;
+  const soon = COMING_SPINES.length;
+  $("#stats").innerHTML = [
+    [sale, "판매중"], [wait, "심사 대기"], [soon, "준비 중"]
+  ].map(([n, label]) =>
+    `<div class="stat"><b>${n}권</b><span>${label}</span></div>`).join("");
+}
+
+function cardHTML(book){
+  return `<article class="card">
+    <button class="cover-btn" data-open="${book.id}" aria-label="${book.title} 소개 보기">
+      <img src="${book.cover}" alt="${book.title} 표지" loading="lazy" width="620" height="877">
+    </button>
+    <span class="no">${book.no}</span>
+    <h3>${book.title}</h3>
+    <p class="meta">${book.volume}</p>
+    <div class="row">
+      <span class="price">${book.price}</span>
+      <span class="badge ${badgeClass(book.status)}">${book.status}</span>
+    </div>
+    <button class="btn btn-ghost" data-open="${book.id}">소개 · 맛보기</button>
+  </article>`;
+}
+
+function renderShelves(){
+  $("#grid-ebook").innerHTML =
+    BOOKS.filter(b => b.floor === 1).map(cardHTML).join("");
+  $("#grid-story").innerHTML =
+    BOOKS.filter(b => b.floor === 2).map(cardHTML).join("") +
+    COMING_SPINES.map(s => `<article class="spine" aria-label="준비 중인 동화 자리">
+        <span class="mark" aria-hidden="true">✦</span>
+        <h3>${s.title}</h3>
+        <p>${s.text.replace(/\n/g, "<br>")}</p>
+        <span class="badge soon">준비 중</span>
+      </article>`).join("");
+  $("#lectures").innerHTML = LECTURES.map(l =>
+    `<details class="lecture"><summary>${l.title}</summary>
+       <ul>${l.topics.map(t => `<li>${t}</li>`).join("")}</ul>
+     </details>`).join("");
+  document.querySelectorAll("[data-open]").forEach(el =>
+    el.addEventListener("click", () => openSheet(Number(el.dataset.open), true)));
+}
+
+/* ================= 책 소개 시트 ================= */
+let currentBook = null;
+let flipPage = 0;
+
+function setURL(bookId, view){
+  const url = new URL(location.href);
+  if (bookId) url.searchParams.set("book", bookId); else url.searchParams.delete("book");
+  if (view) url.searchParams.set("view", "1"); else url.searchParams.delete("view");
+  history.replaceState(null, "", url);
+}
+
+function openSheet(id, updateURL){
+  const book = BOOKS.find(b => b.id === id);
+  if (!book) return;
+  currentBook = book;
+  $("#sheet-cover").src = book.cover;
+  $("#sheet-cover").alt = book.title + " 표지";
+  const badge = $("#sheet-badge");
+  badge.textContent = book.no + " · " + book.status;
+  badge.className = "badge " + badgeClass(book.status);
+  $("#sheet-title").textContent = book.title;
+  $("#sheet-desc").textContent = book.desc;
+  $("#sheet-price").textContent = book.price;
+  $("#sheet-volume").textContent = book.volume;
+  $("#sheet-status").textContent = book.status;
+
+  const buyWrap = $("#sheet-buy-wrap");
+  if (book.status === "판매중" && book.url) {
+    buyWrap.innerHTML =
+      `<a class="btn btn-velvet" href="${book.url}" target="_blank" rel="noopener">구매하러 가기</a>`;
+  } else if (book.status === "승인 대기") {
+    buyWrap.innerHTML =
+      `<button class="btn btn-velvet" disabled aria-disabled="true">승인 후 구매 가능</button>`;
+  } else {
+    buyWrap.innerHTML =
+      `<button class="btn btn-velvet" id="sheet-free-read">무료로 읽기</button>`;
+    $("#sheet-free-read").addEventListener("click", () => openFlip(book.id, true));
+  }
+
+  $("#flip-overlay").classList.remove("open");
+  $("#sheet-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (updateURL) setURL(book.id, false);
+  $("#sheet-close").focus();
+}
+
+function closeSheet(){
+  $("#sheet-overlay").classList.remove("open");
+  if (!$("#flip-overlay").classList.contains("open")) document.body.style.overflow = "";
+  setURL(null, false);
+}
+
+/* ================= 플립북 ================= */
+function openFlip(id, updateURL){
+  const book = BOOKS.find(b => b.id === id);
+  if (!book) return;
+  currentBook = book;
+  flipPage = 0;
+  $("#flip-title").textContent = book.title + " · 맛보기";
+  const strip = $("#flip-strip");
+  strip.src = book.strip;
+  strip.alt = book.title + " 맛보기 (판매본 발췌 아님)";
+  $("#sheet-overlay").classList.remove("open");
+  $("#flip-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  renderFlipPage();
+  if (updateURL) setURL(book.id, true);
+  $("#flip-next").focus();
+}
+
+function renderFlipPage(){
+  const titles = PAGES[currentBook.id] || [];
+  const total = Math.min(titles.length, 8);
+  flipPage = Math.max(0, Math.min(flipPage, total - 1));
+  /* 세로 스트립을 같은 높이로 잘라 한 쪽씩 보여준다 */
+  $("#flip-strip").style.transform = `translateY(-${flipPage * (100 / total)}%)`;
+  $("#flip-count").textContent = `${flipPage + 1} / ${total}쪽`;
+  $("#flip-page-title").textContent = titles[flipPage] || "";
+  $("#flip-prev").disabled = flipPage === 0;
+  $("#flip-next").disabled = flipPage === total - 1;
+}
+
+function closeFlip(){
+  $("#flip-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  if (currentBook) setURL(currentBook.id, false);
+}
+
+$("#sheet-preview").addEventListener("click", () => currentBook && openFlip(currentBook.id, true));
+$("#sheet-close").addEventListener("click", closeSheet);
+$("#flip-close").addEventListener("click", closeFlip);
+$("#flip-prev").addEventListener("click", () => { flipPage--; renderFlipPage(); });
+$("#flip-next").addEventListener("click", () => { flipPage++; renderFlipPage(); });
+$("#sheet-overlay").addEventListener("click", (e) => { if (e.target.id === "sheet-overlay") closeSheet(); });
+$("#flip-overlay").addEventListener("click", (e) => { if (e.target.id === "flip-overlay") closeFlip(); });
+
+document.addEventListener("keydown", (e) => {
+  const flipOpen = $("#flip-overlay").classList.contains("open");
+  const sheetOpen = $("#sheet-overlay").classList.contains("open");
+  if (e.key === "Escape") {
+    if (flipOpen) closeFlip();
+    else if (sheetOpen) closeSheet();
+  } else if (flipOpen && e.key === "ArrowRight") {
+    flipPage++; renderFlipPage();
+  } else if (flipOpen && e.key === "ArrowLeft") {
+    flipPage--; renderFlipPage();
+  }
+});
+
+/* ================= 시작 ================= */
+renderStats();
+renderShelves();
+
+/* ?book=1 은 책 소개, ?book=1&view=1 은 플립북을 바로 연다 */
+const params = new URLSearchParams(location.search);
+const startBook = Number(params.get("book"));
+if (startBook && BOOKS.some(b => b.id === startBook)) {
+  if (params.get("view") === "1") openFlip(startBook, false);
+  else openSheet(startBook, false);
+}
+</script>
+</body>
+</html>
